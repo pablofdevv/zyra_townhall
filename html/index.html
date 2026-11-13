@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zyra TownHall</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- Menú Principal -->
+    <div class="container" id="mainMenuContainer">
+        <div id="buttons">
+            <div class="title">
+                <div class="title-content" style="justify-content: space-between; width: 100%;">
+                    <div style="display: flex; align-items: center; gap: 1vh;">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span class="title-text">ZYRA</span>
+                    </div>
+                    <div id="btnCloseMainMenu" style="cursor: pointer; background: rgba(255,255,255,0.1); border: 0.1vh solid rgba(255,255,255,0.2); border-radius: 0.5vh; width: 3.5vh; height: 3.5vh; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="buttons-list">
+                <div class="button" id="btnMainMenuRecover" style="padding: 1.5vh 1vh;">
+                    <div class="icon">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <div class="column">
+                        <div class="header">Recuperar Papeles</div>
+                        <div class="text">Recupera los papeles de tus vehículos</div>
+                    </div>
+                </div>
+                <div class="button" id="btnMainMenuJobs" style="padding: 1.5vh 1vh;">
+                    <div class="icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <div class="column">
+                        <div class="header">Bolsa de Empleo</div>
+                        <div class="text">Cambia tu trabajo actual</div>
+                    </div>
+                </div>
+                <div class="button" id="btnMainMenuLicenses" style="padding: 1.5vh 1vh;">
+                    <div class="icon">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <div class="column">
+                        <div class="header">Licencias y Documentos</div>
+                        <div class="text">Solicita tu DNI o Licencias</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="control">
+                <div class="key">
+                    <svg viewBox="0 0 14.334 24.75">
+                        <circle class="circle-1" fill="white" cx="7.167" cy="6" r="1.2" />
+                        <circle class="circle-2" fill="white" cx="7.167" cy="6" r="1.2" />
+                        <path stroke="white" fill="transparent"
+                            d="M7.167,0.5C3.485,0.5,0.5,3.485,0.5,7.167v10.416c0,3.682,2.985,6.667,6.667,6.667s6.667-2.985,6.667-6.667V7.167C13.834,3.485,10.849,0.5,7.167,0.5z" />
+                    </svg>
+                </div>
+                <div class="action">Seleccionar</div>
+            </div>
+            <div class="control">
+                <div class="key key-text">ESC</div>
+                <div class="action">Cerrar</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista principal -->
+    <div class="container" id="mainList">
+        <div id="buttons">
+            <div class="title">
+                <div class="title-content">
+                    <i class="fa-solid fa-file-lines" id="mainIcon"></i>
+                    <span class="title-text" id="mainTitle">Recuperar Papeles</span>
+                </div>
+            </div>
+            <div class="buttons-list" id="mainButtons"></div>
+        </div>
+        <div class="footer">
+            <div class="control">
+                <div class="key key-text">ESC</div>
+                <div class="action">Atrás</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diálogo de confirmación -->
+    <div class="confirm-overlay" id="confirmDialog">
+        <div class="confirm-box">
+            <div class="confirm-icon-wrap">
+                <i class="fa-solid fa-file-circle-question" id="confirmIcon"></i>
+            </div>
+            <div class="confirm-content">
+                <div class="confirm-title" id="confirmTitle">Recuperar Papeles</div>
+                <div class="confirm-text" id="confirmText"></div>
+            </div>
+            <div class="confirm-buttons">
+                <button class="confirm-btn cancel" id="btnCancel">
+                    <i class="fa-solid fa-ban"></i>
+                    <span>Cancelar</span>
+                </button>
+                <button class="confirm-btn accept" id="btnAccept">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="confirmAcceptText">Recuperar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,499 @@
+@font-face {
+    font-family: 'Evogria';
+    src: url('../assets/evogria.otf');
+}
+
+:root {
+    --primary-color: #050505;
+    --color-acent: rgb(255, 255, 255);
+    --color-secondary: #000000;
+    --cubic: cubic-bezier(0, 0.53, 0.11, 0.995);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: 'Evogria', sans-serif !important;
+    font-weight: bold !important;
+    font-style: italic !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+}
+
+body {
+    background: transparent !important;
+    position: fixed;
+    right: 1vh;
+    top: 0;
+    height: 100%;
+    width: max-content;
+    left: unset;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+::-webkit-scrollbar {
+    width: 0.3vh;
+    border-radius: 1vh;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ffffff;
+    border-radius: 1vh;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ======================== */
+/*   CONTENEDOR PRINCIPAL   */
+/* ======================== */
+
+.container {
+    position: absolute;
+    height: auto;
+    right: 1vh;
+    top: 50%;
+    transform: translateY(-50%) translateX(100%) scale(0.5);
+    opacity: 0;
+    transition: 0.25s var(--cubic) all;
+    pointer-events: none;
+}
+
+.container.show {
+    transform: translateY(-50%) translateX(0vh) scale(1);
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ======================== */
+/*         TÍTULO           */
+/* ======================== */
+
+.title {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    margin: unset;
+    padding: 1vh 1vh 0.5vh 1vh;
+}
+
+.title .title-content {
+    display: flex;
+    align-items: center;
+    gap: 1vh;
+}
+
+.title .title-content i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-color);
+    border: 0.1vh solid rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 3.5vh;
+    box-sizing: border-box;
+    border-radius: 0.5vh;
+    font-size: 1.5vh;
+    aspect-ratio: 1;
+}
+
+.title .title-content .title-text {
+    font-size: 1.6vh;
+    max-width: 25vh;
+    padding-right: 0.2vh;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: "Evogria", sans-serif;
+    text-transform: uppercase;
+    font-weight: normal;
+    color: white;
+}
+
+/* ======================== */
+/*     PANEL DE BOTONES     */
+/* ======================== */
+
+#buttons {
+    width: 40vh;
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+    border: 0.1vh solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 1vh rgba(0, 0, 0, 0.4);
+    border-radius: 1vh;
+    outline: 0.1vh dashed rgba(0, 0, 0, 0.7);
+    outline-offset: 0.3vh;
+}
+
+.buttons-list {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 1vh;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ======================== */
+/*     BOTÓN DE VEHÍCULO    */
+/* ======================== */
+
+.button {
+    width: auto;
+    color: black;
+    position: relative;
+    overflow: hidden;
+    padding: 0.8vh 0.5vh;
+    cursor: pointer;
+    gap: 0.8vh;
+    background: rgba(0, 0, 0, 0.4);
+    border: 0.1vh solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.7vh;
+    transition: 0.25s var(--cubic) all;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.button:hover {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 1vh rgba(255,255,255,0.1);
+}
+
+.button:hover .header {
+    color: white;
+}
+
+.button:hover .text {
+    color: rgb(216, 216, 216);
+}
+
+.button:hover .icon i {
+    color: white;
+    text-shadow: 0 0 0.5vh rgba(255,255,255,0.3);
+}
+
+.button .icon {
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+    width: 4vh;
+    aspect-ratio: 1/1;
+    margin-left: 0.5vh;
+}
+
+.button .icon i {
+    transition: 0.5s var(--cubic) all;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 2vh;
+}
+
+.button .column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2vh;
+    height: 100%;
+}
+
+.button .header {
+    font-size: 1.2vh;
+    color: white;
+    font-family: "Evogria", sans-serif;
+}
+
+.button .text {
+    font-size: 1.1vh;
+    color: rgba(200, 200, 200, 0.9);
+}
+
+.button .plate-badge {
+    margin-left: auto;
+    margin-right: 1vh;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0.1vh solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.4vh;
+    padding: 0.3vh 0.7vh;
+    font-size: 1vh;
+    font-family: "Evogria", sans-serif;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.15vh;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.button:hover .plate-badge {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* ======================== */
+/*          FOOTER          */
+/* ======================== */
+
+.footer {
+    width: max-content;
+    border-radius: 1vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    text-transform: uppercase;
+    font-size: 1.3vh;
+    font-family: "Evogria", sans-serif;
+    position: absolute;
+    bottom: -4vh;
+    right: 0vh;
+    transform: translateY(2vh);
+    opacity: 0;
+    transition: .5s var(--cubic) all;
+    transition-delay: 0s;
+    gap: 1vh;
+    margin-right: 1vh;
+}
+
+.container.show .footer {
+    transform: translateY(0vh);
+    opacity: 0.9;
+    transition: .5s var(--cubic) all;
+    transition-delay: .1s;
+}
+
+.footer .control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: 2vh;
+    gap: 1vh;
+    padding: 0.2vh 0;
+}
+
+.footer .action {
+    font-size: 1.2vh;
+    text-shadow: 0 0 0.5vh #000000c2;
+}
+
+.footer .key {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 0 0.6vh;
+    height: 100%;
+    background: white;
+    border: 0.2vh solid rgba(0, 0, 0, 0.425);
+    color: black;
+    border-radius: 0.7vh;
+    outline: 0.1vh dashed rgba(255, 255, 255, 0.425);
+    outline-offset: 0.3vh;
+}
+
+.footer .key-text {
+    font-size: 0.9vh;
+    font-weight: 600;
+}
+
+.footer svg,
+.footer img {
+    height: 1.5vh;
+    filter: invert(1);
+}
+
+.circle-1,
+.circle-2 {
+    animation: scroll 2s infinite linear;
+    opacity: 0;
+}
+
+.circle-2 {
+    animation-delay: 1s;
+}
+
+@keyframes scroll {
+    0% {
+        cy: 4;
+        opacity: 0;
+    }
+
+    45%,
+    55% {
+        opacity: 1;
+        cy: 9;
+    }
+
+    100% {
+        cy: 14;
+        opacity: 0;
+    }
+}
+
+/* ======================== */
+/*  DIÁLOGO DE CONFIRMACIÓN */
+/* ======================== */
+
+.confirm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.confirm-overlay.show {
+    display: flex;
+}
+
+.confirm-box {
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(10, 10, 10, 0.98) 100%);
+    border: 0.1vh solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0.5vh 3vh rgba(0, 0, 0, 0.6);
+    border-radius: 1.2vh;
+    outline: 0.1vh dashed rgba(0, 0, 0, 0.7);
+    outline-offset: 0.3vh;
+    padding: 2.5vh;
+    min-width: 35vh;
+    max-width: 45vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2vh;
+    animation: dialogIn 0.3s var(--cubic) forwards;
+}
+
+@keyframes dialogIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.confirm-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.5vh;
+    height: 5.5vh;
+    background: var(--primary-color);
+    border: 0.1vh solid rgba(255, 255, 255, 0.15);
+    border-radius: 1vh;
+    box-shadow: 0 0 2vh rgba(255, 255, 255, 0.2);
+}
+
+.confirm-icon-wrap i {
+    font-size: 2.5vh;
+    color: black;
+    filter: none;
+}
+
+.confirm-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8vh;
+    margin-bottom: 3vh;
+}
+
+.confirm-title {
+    font-size: 2vh;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 1vh;
+}
+
+.confirm-text {
+    font-size: 1.3vh;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+.confirm-text strong {
+    color: var(--color-acent);
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 1.5vh;
+    width: 100%;
+}
+
+.confirm-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vh;
+    padding: 1.2vh;
+    border: none;
+    border-radius: 0.5vh;
+    font-family: inherit;
+    font-size: 1.2vh;
+    cursor: pointer;
+    transition: 0.2s all;
+    color: white;
+}
+
+.confirm-btn.cancel {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.confirm-btn.cancel:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.confirm-btn.accept {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 0 1vh rgba(255, 255, 255, 0.1);
+}
+
+.confirm-btn.accept:hover {
+    background: #151515;
+    box-shadow: 0 0 1.5vh rgba(255, 255, 255, 0.2);
+}
+
+/* Empty state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3vh 2vh;
+    gap: 1vh;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state i {
+    font-size: 4vh;
+    opacity: 0.4;
+}
+
+.empty-state span {
+    font-size: 1.2vh;
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+}
